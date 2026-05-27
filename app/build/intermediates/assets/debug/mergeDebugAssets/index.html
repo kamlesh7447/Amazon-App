@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.com: Online Shopping for Electronics, Apparel, Books & More</title>
+    
+    <!-- Google Fonts: Inter & Outfit for modern, premium appearance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for UI glyphs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header-nav">
+        <!-- Top Nav Bar -->
+        <div class="nav-top-bar">
+            <!-- Brand Logo -->
+            <div class="nav-logo-box ripple" onclick="navigateTo('home')">
+                <span class="logo-prime">amazon</span>
+                <span class="logo-dot-com">.com</span>
+            </div>
+            
+            <!-- Delivery Location Indicator -->
+            <div class="nav-delivery-indicator hidden-sm">
+                <i class="fas fa-map-marker-alt location-marker"></i>
+                <div class="location-text">
+                    <span class="deliver-to">Deliver to Payal</span>
+                    <span class="city-name">Springfield 97477</span>
+                </div>
+            </div>
+            
+            <!-- Search bar container -->
+            <div class="nav-search-bar-container">
+                <select id="search-category-select" class="nav-search-category-dropdown">
+                    <!-- Loaded dynamically from js -->
+                </select>
+                <input type="text" id="nav-search-input" class="nav-search-text-field" placeholder="Search Amazon premium products...">
+                <button id="nav-search-submit" class="nav-search-submit-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <!-- Search Suggestions Popup Box -->
+                <div id="search-suggestions-box" class="search-autocomplete-panel">
+                    <!-- Populated by app.js live suggestions -->
+                </div>
+            </div>
+
+            <!-- Account, Orders, & Cart Links -->
+            <div class="nav-user-controls">
+                <!-- Seller Portal Link -->
+                <div class="control-item ripple" id="nav-seller-link" onclick="navigateTo('seller')">
+                    <span class="line-1">Sell on</span>
+                    <span class="line-2">Amazon</span>
+                </div>
+                
+                <!-- Orders Link -->
+                <div class="control-item ripple" id="nav-orders-link" onclick="navigateTo('orders')">
+                    <span class="line-1">Returns</span>
+                    <span class="line-2">& Orders</span>
+                </div>
+                
+                <!-- Cart Link -->
+                <div class="control-item cart-item-indicator ripple" onclick="navigateTo('cart')">
+                    <div class="cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="nav-cart-count" class="cart-badge-counter">0</span>
+                    </div>
+                    <span class="cart-label hidden-sm">Cart</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Sub-Nav Bar -->
+        <nav class="nav-bottom-subnav">
+            <div class="subnav-left">
+                <button class="nav-menu-all-btn ripple" onclick="handleCategoryClick('all')">
+                    <i class="fas fa-bars"></i> All
+                </button>
+                <div id="sub-nav-links" class="sub-nav-category-links">
+                    <!-- Loaded dynamically from js -->
+                </div>
+            </div>
+            <div class="subnav-right hidden-sm">
+                <span class="prime-promo-tag">Prime | Exclusive deals matching your gold membership status</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main View Outlet Container -->
+    <div class="main-view-wrapper">
+        <div id="main-content-area">
+            <!-- Dynamic pages will load inside this box -->
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="global-footer">
+        <div class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            Back to top
+        </div>
+        
+        <div class="footer-links-grid">
+            <div class="footer-col">
+                <h4>Get to Know Us</h4>
+                <ul>
+                    <li>Careers</li>
+                    <li>Blog</li>
+                    <li>About Amazon</li>
+                    <li>Investor Relations</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Make Money with Us</h4>
+                <ul>
+                    <li>Sell products on Amazon</li>
+                    <li>Sell on Amazon Business</li>
+                    <li>Become an Affiliate</li>
+                    <li>Advertise Your Products</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Amazon Payment Products</h4>
+                <ul>
+                    <li>Amazon Business Card</li>
+                    <li>Shop with Points</li>
+                    <li>Reload Your Balance</li>
+                    <li>Amazon Currency Converter</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Let Us Help You</h4>
+                <ul>
+                    <li>Your Account</li>
+                    <li>Your Orders</li>
+                    <li>Shipping Rates & Policies</li>
+                    <li>Help Centre</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-copyright">
+            <div class="logo-box-footer">amazon</div>
+            <p>&copy; 2026 Amazon E-Commerce Simulator. Built by Antigravity AI using clean Vanilla CSS and JavaScript. All mock rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Payment Processing Loader Spinner Overlay -->
+    <div id="payment-processing-loader" class="loader-overlay-container" style="display:none;">
+        <div class="loader-card-box">
+            <div class="loader-spinner"></div>
+            <h3 id="loader-title-header">Processing Secure Transaction</h3>
+            <p id="loader-description-text">Connecting to payment gateway. Please do not close this window or refresh the page...</p>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Simulated OTP Verification Form -->
+    <div id="otp-verification-modal" class="modal-backdrop-overlay" style="display:none;">
+        <div class="modal-body-container">
+            <div class="modal-header-bar">
+                <h3><i class="fas fa-lock text-warning"></i> 3D Secure Verification</h3>
+                <span class="close-modal-btn close-modal-trigger">&times;</span>
+            </div>
+            <div class="modal-form-content">
+                <p id="otp-prompt-description">An SMS with a 6-digit verification code was sent to your phone matching this credit card.</p>
+                <div class="form-group mt-3">
+                    <label for="otp-code-input">Enter OTP Code</label>
+                    <input type="text" id="otp-code-input" class="form-control text-center" placeholder="e.g. 123456" maxlength="6" style="letter-spacing: 4px; font-size: 20px; font-weight: bold;">
+                </div>
+                <div class="modal-footer-row mt-4">
+                    <button class="btn btn-outline close-modal-trigger">Cancel</button>
+                    <button class="btn btn-primary" onclick="handleOTPSubmit()">Verify and Complete Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Write Customer Review -->
+    <div id="add-review-modal" class="modal-backdrop-overlay" style="display:none;">
+        <div class="modal-body-container">
+            <div class="modal-header-bar">
+                <h3>Create Customer Review</h3>
+                <span class="close-modal-btn close-modal-trigger">&times;</span>
+            </div>
+            <div class="modal-form-content">
+                <div class="form-group">
+                    <label for="review-username-input">Your Display Name</label>
+                    <input type="text" id="review-username-input" class="form-control" placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group mt-2">
+                    <label for="review-rating-select">Overall Rating</label>
+                    <select id="review-rating-select" class="form-control">
+                        <option value="5">5 stars - Exceptional quality</option>
+                        <option value="4">4 stars - Very good product</option>
+                        <option value="3">3 stars - Average performance</option>
+                        <option value="2">2 stars - Poor experience</option>
+                        <option value="1">1 star - Unusable or damaged</option>
+                    </select>
+                </div>
+                <div class="form-group mt-2">
+                    <label for="review-text-input">Written Review</label>
+                    <textarea id="review-text-input" class="form-control" rows="4" placeholder="What did you like or dislike? How does this product perform?"></textarea>
+                </div>
+                <div class="modal-footer-row mt-4">
+                    <button class="btn btn-outline close-modal-trigger">Cancel</button>
+                    <button class="btn btn-primary" onclick="handleReviewSubmit()">Publish Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Print/View Invoice Receipt -->
+    <div id="invoice-view-modal" class="modal-backdrop-overlay" style="display:none;">
+        <div class="modal-body-container invoice-modal-container">
+            <!-- Loaded dynamically from components.js inside app -->
+            <div id="invoice-modal-content-area"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Area -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts Injection -->
+    <script src="js/products.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
